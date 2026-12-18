@@ -1,0 +1,17 @@
+---
+// GitHub Pages serves dist/404.html for any unknown path. Bilingual, not indexed.
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base lang="vi" notFound>
+  <main id="main" class="section notfound">
+    <div class="container notfound__inner">
+      <h1><span class="notfound__code num">404</span> Không tìm thấy trang này</h1>
+      <p class="lead">Đường link có thể đã cũ hoặc gõ nhầm. <span lang="en">This page does not exist.</span></p>
+      <div class="actions">
+        <a class="btn btn--primary" href={base}>Về trang chủ</a>
+        <a class="btn" href={base + 'en/'} lang="en">English site</a>
+      </div>
+    </div>
+  </main>
+</Base>

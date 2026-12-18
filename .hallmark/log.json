@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "dose",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "Stage",
+  "nav": "banner over a sticky bar",
+  "footer": "statement",
+  "imagery": "the product built (sample screens), portrait slot",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "organiser-tray-labels",
+  "sections": [
+   "Hero",
+   "Bento organiser",
+   "Statement on ink band",
+   "Showcase demos",
+   "Index timeline",
+   "Steps as plastic bands",
+   "Table prices",
+   "Rows FAQ",
+   "Split contact",
+   "Footer statement"
+  ],
+  "signature": "pill-organiser tray holding the sample app with two pharmacy labels carrying years of experience and a starting price",
+  "waived": [
+   "81",
+   "47b"
+  ],
+  "prompt": "freelance mobile developer portfolio, Vietnamese small businesses",
+  "date": "2026-12-17",
+  "mode": "build"
+ }
+]

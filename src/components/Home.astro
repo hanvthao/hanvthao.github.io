@@ -1,0 +1,320 @@
+---
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+import { copy, type Lang } from '../i18n/copy';
+import { contact, channels, ownerName, ownerPhoto } from '../config/contact';
+import { demos, nextUp, heroScreen } from '../data/demos';
+import { areas } from '../data/experience';
+import { packages, trieu, usd, range } from '../data/pricing';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const c = copy[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = lang === 'vi' ? base : base + 'en/';
+const otherLangHref = base + c.langSwitch.href;
+
+// Vietnamese visitors reach for Zalo first; international clients for email (Zalo is unknown abroad).
+const primary = lang === 'vi' ? contact.zalo : contact.email;
+const secondary = lang === 'vi' ? contact.messenger : contact.linkedin;
+const ext = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+const year = new Date().getFullYear();
+const [fix, ...otherServices] = c.services.items;
+---
+<Base lang={lang}>
+  <a class="skip" href="#main">{c.skip}</a>
+
+  <p class="banner"><span class="container">{c.banner} <a href="#contact">{c.nav.contact}</a></span></p>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="wordmark" href={home} aria-label={`${ownerName}, ${lang === 'vi' ? 'trang chủ' : 'home'}`}>{ownerName}</a>
+      <nav class="nav__links" aria-label={lang === 'vi' ? 'Mục chính' : 'Main'}>
+        <a href="#services">{c.nav.services}</a>
+        <a href="#work">{c.nav.work}</a>
+        <a href="#prices">{c.nav.prices}</a>
+        <a href="#faq">{c.nav.faq}</a>
+      </nav>
+      <div class="nav__end">
+        <a class="lang" href={otherLangHref} hreflang={c.langSwitch.hreflang} lang={c.langSwitch.hreflang} ><span aria-hidden="true">{c.langSwitch.short}</span><span class="visually-hidden">{c.langSwitch.label}</span></a>
+        <a class="btn btn--small" href={primary.href} {...ext(primary.href)}>{c.hero.primary}</a>
+        <details class="menu">
+          <summary aria-label={c.menu}><span class="menu__bars" aria-hidden="true"></span></summary>
+          <nav class="menu__panel" aria-label={lang === 'vi' ? 'Mục chính' : 'Main'}>
+            <a href="#services">{c.nav.services}</a>
+            <a href="#work">{c.nav.work}</a>
+            <a href="#prices">{c.nav.prices}</a>
+            <a href="#faq">{c.nav.faq}</a>
+            <a href="#contact">{c.nav.contact}</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-h">{c.hero.h1}</h1>
+          <p class="lead">{c.hero.lead}</p>
+          <div class="actions">
+            <a class="btn btn--primary" href={primary.href} {...ext(primary.href)}>{c.hero.primary}</a>
+            <a class="btn" href={secondary.href} {...ext(secondary.href)}>{c.hero.secondary}</a>
+          </div>
+          <p class="hero__note">{c.hero.note}</p>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="tray tray--hero">
+            <div class="hero__labels">
+            <div class="label label--a">
+              <p class="label__title">{c.hero.label1Title}</p>
+              <p class="label__figure num">{c.hero.label1Figure}</p>
+              <p class="label__unit">{c.hero.label1Unit}</p>
+              <p class="stamp">{c.hero.stamp}</p>
+            </div>
+            <div class="label label--b">
+              <p class="label__title">{c.hero.label2Title}</p>
+              <p class="label__figure num">{c.hero.label2Figure}</p>
+              <p class="label__unit">{c.hero.label2Unit}</p>
+            </div>
+            </div>
+            <div class="phone">
+              <Picture src={heroScreen.src} alt={heroScreen.alt[lang]} formats={['avif']} fallbackFormat="webp" widths={[270, 540]} sizes="270px" loading="eager" fetchpriority="high" />
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Services: a pill organiser, the strongest compartment largest -->
+    <section id="services" class="section services" aria-labelledby="services-h">
+      <div class="container">
+        <div class="head head--split">
+          <h2 id="services-h">{c.services.h2}</h2>
+          <p class="lead">{c.services.lead}</p>
+        </div>
+        <div class="organiser">
+          <article class="cell cell--lead plastic" style="--t: var(--p-thu)">
+            <h3>{fix.title}</h3>
+            <p>{fix.line}</p>
+            <dl class="cell__story">
+              {fix.story?.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
+            </dl>
+            {fix.tags.length > 0 && <ul class="tags" aria-label="Tech">{fix.tags.map((t) => <li>{t}</li>)}</ul>}
+          </article>
+          {otherServices.map((s, i) => (
+            <article class="cell plastic" style={`--t: var(${['--p-tue', '--p-fri', '--p-wed'][i]})`}>
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+              <ul class="tags" aria-label={lang === 'vi' ? 'Chạy trên' : 'Tech'}>{s.tags.map((t) => <li>{t}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why me: the ink band -->
+    <section class="band-ink" aria-labelledby="why-h">
+      <div class="container why">
+        <h2 id="why-h" class="why__statement">{c.why.statement}</h2>
+        <aside class="idcard" aria-label={ownerName}>
+          {ownerPhoto && <img class="idcard__photo" src={base + ownerPhoto.replace(/^\//, '')} alt={c.why.card.photoAlt} width="800" height="1000" loading="lazy" decoding="async" />}
+          <p class="idcard__name">{ownerName}</p>
+          <p class="idcard__role">{c.why.card.role}</p>
+          <dl class="idcard__facts">
+            {c.why.card.facts.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
+          </dl>
+        </aside>
+        <dl class="why__points">
+          {c.why.points.map((p) => (<div><dt>{p.h}</dt><dd>{p.p}</dd></div>))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- 4. Demo projects -->
+    <section id="work" class="section work" aria-labelledby="work-h">
+      <div class="container">
+        <div class="head">
+          <h2 id="work-h">{c.work.h2}</h2>
+          <p class="lead">{c.work.lead}</p>
+        </div>
+        <div class="work__list">
+          {demos.map((d) => (
+            <article class="demo">
+              <div class="demo__text">
+                <h3>{d.title[lang]}</h3>
+                <p>{d.line[lang]}</p>
+                <ul class="tags" aria-label={lang === 'vi' ? 'Chạy trên' : 'Tech'}>{d.tags[lang].map((t) => <li>{t}</li>)}</ul>
+                {d.link && <a class="link" href={d.link} {...ext(d.link)}>{c.work.open}</a>}
+              </div>
+              <div class="tray shots" role="region" tabindex="0" aria-label={`${c.work.screens}: ${d.title[lang]}`}>
+                <ul class="shots__row">
+                  {d.screens.map((sc) => (
+                    <li>
+                      <figure class="shot">
+                        <div class={`device device--${sc.frame}`}>
+                          <Picture src={sc.src} alt={sc.alt[lang]} formats={['avif']} fallbackFormat="webp" widths={sc.frame === 'browser' ? [720, 1440] : [240, 480]} sizes={sc.frame === 'browser' ? '(max-width: 40rem) 520px, 680px' : '(max-width: 40rem) 150px, 200px'} loading="lazy" decoding="async" />
+                        </div>
+                        <figcaption>{sc.caption[lang]}</figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+        {nextUp && <p class="work__next">{nextUp[lang]}</p>}
+      </div>
+    </section>
+
+    <!-- 5. Experience: kinds of apps, no employer names -->
+    <section id="experience" class="section section--rule exp" aria-labelledby="exp-h">
+      <div class="container exp__grid">
+        <div class="head exp__head">
+          <h2 id="exp-h">{c.exp.h2}</h2>
+          <p>{c.exp.lead}</p>
+          <a class="link" href={contact.linkedin.href} {...ext(contact.linkedin.href)}>{c.exp.cv}</a>
+        </div>
+        <div class="timeline-wrap">
+          <ol class="timeline">
+            {areas.map((a) => (
+              <li>
+                <p class="timeline__when mono">{a.stack.map((t) => <span>{t}</span>)}</p>
+                <div>
+                  <h3>{a.title[lang]}</h3>
+                  <p class="timeline__role">{a.role[lang]}</p>
+                </div>
+                <p class="timeline__line">{a.line[lang]}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How we work: plastic bands -->
+    <section id="process" class="section process" aria-labelledby="process-h">
+      <div class="container">
+        <div class="head">
+          <h2 id="process-h">{c.process.h2}</h2>
+        </div>
+        <ol class="steps">
+          {c.process.steps.map((s) => (
+            <li class="step">
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Prices (see src/data/pricing.ts) -->
+    <section id="prices" class="section section--paper2 prices" aria-labelledby="prices-h">
+      <div class="container">
+        <div class="head head--split">
+          <h2 id="prices-h">{c.prices.h2}</h2>
+          <p class="lead">{c.prices.lead}</p>
+        </div>
+        <table class="pricelist">
+          <thead>
+            <tr><th scope="col">{c.prices.pkg}</th><th scope="col">{c.prices.from}</th><th scope="col">{c.prices.typical}</th><th scope="col">{c.prices.time}</th></tr>
+          </thead>
+          <tbody>
+            {packages.map((p) => (
+              <tr class="price">
+                <th scope="row" class="price__what"><h3>{p.name[lang]}</h3><p>{p.scope[lang]}</p></th>
+                <td class="price__from" data-k={c.prices.from}><b>{trieu(p.from, lang)}</b>{lang === 'en' && <span class="price__usd">≈ {usd(p.from)}</span>}</td>
+                <td data-k={c.prices.typical}>{range(p.from, p.typicalTo, lang)}</td>
+                <td data-k={c.prices.time}>{p.time[lang]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="prices__ask"><a class="btn" href={primary.href} {...ext(primary.href)}>{c.prices.ask}</a></p>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section id="faq" class="section faq" aria-labelledby="faq-h">
+      <div class="container faq__grid">
+        <div class="head faq__head">
+          <h2 id="faq-h">{c.faq.h2}</h2>
+        </div>
+        <div class="faq__list">
+          {c.faq.items.map((f, i) => (
+            <details name="faq">
+              <summary><h3>{f.q}</h3><span class="faq__sign" aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Contact -->
+    <section id="contact" class="section contact" aria-labelledby="contact-h">
+      <div class="container contact__grid">
+        <div class="contact__text">
+          <h2 id="contact-h">{c.contact.h2}</h2>
+          <p class="lead">{c.contact.lead}</p>
+          <div class="actions">
+            <a class="btn btn--primary" href={primary.href} {...ext(primary.href)}>{c.hero.primary}</a>
+            <a class="btn" href={secondary.href} {...ext(secondary.href)}>{c.hero.secondary}</a>
+          </div>
+        </div>
+        <div class="contact__card">
+          <p class="contact__others">{c.contact.others}</p>
+          <dl class="channels">
+            {channels.map((ch) => (
+              <div>
+                <dt>{ch.label}</dt>
+                <dd><a href={ch.href} {...ext(ch.href)}>{ch.display}</a></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__statement">{c.footer.statement}</p>
+      <div class="footer__row">
+        <p>© {year} {ownerName}</p>
+        <p class="footer__links">
+          <a href={otherLangHref} hreflang={c.langSwitch.hreflang} lang={c.langSwitch.hreflang}>{c.langSwitch.label}</a>
+          <a href="#main">{c.footer.top}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock" data-dock>
+    <a class="btn btn--primary" href={primary.href} {...ext(primary.href)}>{c.hero.primary}</a>
+    <a class="btn" href={secondary.href} {...ext(secondary.href)}>{c.hero.secondary}</a>
+  </div>
+
+  <script is:inline>
+    // Show the phone dock only between the hero's buttons and the contact section's buttons.
+    (function () {
+      var dock = document.querySelector('[data-dock]');
+      var hero = document.querySelector('.hero .actions');
+      var close = document.querySelector('#contact .actions');
+      if (!dock || !hero || !close || !('IntersectionObserver' in window)) return;
+      var heroGone = false, closeSeen = false;
+      var sync = function () { dock.classList.toggle('is-up', heroGone && !closeSeen); };
+      new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; sync(); }).observe(hero);
+      new IntersectionObserver(function (e) { closeSeen = e[0].isIntersecting || e[0].boundingClientRect.top < 0; sync(); }).observe(close);
+      // Close the menu after a link is picked.
+      document.querySelectorAll('.menu a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+    })();
+    window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+    document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+  </script>
+</Base>

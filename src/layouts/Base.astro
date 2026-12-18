@@ -1,0 +1,66 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '../styles/site.css';
+import { copy, type Lang } from '../i18n/copy';
+import { placeholders } from '../config/contact';
+
+interface Props { lang: Lang; notFound?: boolean; }
+const { lang, notFound = false } = Astro.props;
+const c = copy[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = Astro.site ?? new URL('https://hanvthao.github.io');
+const viUrl = new URL(base, site).href;
+const enUrl = new URL(base + 'en/', site).href;
+const canonical = lang === 'vi' ? viUrl : enUrl;
+const ogImage = new URL(base + (lang === 'vi' ? 'og-image.png' : 'og-image-en.png'), site).href;
+const title = notFound ? `404 · ${c.title}` : c.title;
+
+// Never ship a dead contact button: a shown channel with a TODO value stops the build.
+if (placeholders.length) {
+  throw new Error(`[contact] Placeholder value in src/config/contact.ts for: ${placeholders.map((p) => p.id).join(', ')}. Fill it in or set show: false.`);
+}
+---
+<!doctype html>
+<html lang={c.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={c.description} />
+    {notFound ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="vi" href={viUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={viUrl} />
+      </Fragment>
+    )}
+    <link rel="sitemap" href={base + 'sitemap.xml'} />
+    <meta name="theme-color" content="#f8f5ee" />
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
+    <link rel="icon" href={base + 'favicon-32.png'} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={base + 'apple-touch-icon.png'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hàn Văn Thạo" />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={c.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.title} />
+    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={c.title} />
+    <meta name="twitter:description" content={c.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <style is:global>html, body { overflow-x: clip; }</style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
