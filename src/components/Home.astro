@@ -143,7 +143,7 @@ const [fix, ...otherServices] = c.services.items;
         </div>
         <div class="work__list">
           {demos.map((d) => (
-            <article class="demo">
+            <article class={`demo demo--${d.id}`}>
               <div class="demo__text">
                 <h3>{d.title[lang]}</h3>
                 <p>{d.line[lang]}</p>

@@ -91,7 +91,7 @@ export const copy = {
     },
     work: {
       h2: 'Ví dụ app tôi làm cho cửa hàng',
-      lead: 'Hai sản phẩm mẫu chạy thật, làm cho hai cửa hàng tưởng tượng. Tên tiệm, khách và giá trong ảnh đều là ví dụ.',
+      lead: 'Ba sản phẩm mẫu chạy thật, làm cho ba cửa hàng tưởng tượng. Tên tiệm, tên trại, khách và giá trong ảnh đều là ví dụ.',
       open: 'Mở bản chạy thử',
       screens: 'Ảnh chụp màn hình',
     },
@@ -245,7 +245,7 @@ export const copy = {
     },
     work: {
       h2: 'What I build for shops',
-      lead: 'Working samples for two fictional shops.',
+      lead: 'Working samples for three fictional shops.',
       open: 'Open the live demo',
       screens: 'Screenshots',
     },

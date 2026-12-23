@@ -1,5 +1,5 @@
 /* Hallmark · shape: Narrative Workflow (swapped from the draw's Marquee Hero: a Facebook visitor on a phone must read the offer in seconds) · genre: modern-minimal · theme: Dose (deal 1/3, seed freelance-mobile-app-developer-87f1·9584910a·2026-12-17·r0) · job: hire · draw: 4fb5cc
- * hero: Stage (swapped from Index: the sample app and two true facts carry more than a list) · nav: banner over a sticky bar · footer: statement · imagery: the product built (real screenshots of two working sample products in phone and browser frames), a name card instead of a portrait · signature: a tray holding the booking app beside two pharmacy labels carrying years of experience and a starting price in plain words · dose: white
+ * hero: Stage (swapped from Index: the sample app and two true facts carry more than a list) · nav: banner over a sticky bar · footer: statement · imagery: the product built (real screenshots of three working sample products in phone and browser frames), a name card instead of a portrait · signature: a tray holding the booking app beside two pharmacy labels carrying years of experience and a starting price in plain words · dose: white
  * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a freelancer page could be anyone's; the hero labels carry plain facts (8+ years, a starting price) instead of adjectives; no employer names or employer metrics anywhere */
 /* Hallmark · dismissed 58 · the busiest screens hold 95 (VI experience into process) and 95 (EN why band into demos) words, under the 95 FAIL line; Vietnamese counts one word per syllable */
@@ -8,7 +8,7 @@
 /* Hallmark · dismissed 77 · fires only on 404.html, a one-screen error page with one section by design, not a landing page */
 /* Hallmark · dismissed F2 · the three periods in Home.astro are the JSX spread operator for link attributes, not prose */
 /* Hallmark · dismissed 25 · .exp__head p and .contact__text .lead are one-sentence ledes, allowed from 28ch */
-/* Hallmark · waive 47b · phone and browser frames around real screenshots of the two sample products · the phone is where the client's customers will use the app */
+/* Hallmark · waive 47b · phone and browser frames around real screenshots of the three sample products · the phone is where the client's customers will use the app */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -194,6 +194,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .device--browser { border-radius: var(--radius-card); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-lift); }
 .device--browser::before { content: ""; display: block; height: var(--space-md); background: var(--color-paper-2); border-bottom: 1px solid var(--color-rule); }
 .device--browser img { height: calc(var(--shot-h) - var(--space-md) - 1px); }
+
+/* The nursery row is the widest (one browser, two wider phones): slightly lower, so all of it shows on a small laptop. */
+@media (min-width: 40.01rem) { .demo--nursery-orders { --shot-h: 400px; } }
+@media (min-width: 40.01rem) and (max-width: 80rem) { .demo--nursery-orders { --shot-h: 360px; } }
 
 /* ---------- experience ---------- */
 .exp__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }

@@ -1,9 +1,10 @@
 /**
  * Sample projects ("Dự án mẫu") shown on the site, with their real screenshots.
  *
- * Both are working sample products built for fictional shops:
+ * All are working sample products built for fictional shops:
  *   - Hiên Son, a nail, hair and spa salon (Flutter booking app)
  *   - Nhà Mây, a handmade pottery and candle shop (sales chatbot)
+ *   - Tám Lành, a fruit tree nursery (web page and Android app; orders go to a test server only)
  * Shop names, customers, phone numbers and prices in the screenshots are made up.
  *
  * TO CHANGE A SCREENSHOT: put the PNG in src/assets/demos/, import it below and
@@ -22,6 +23,11 @@ import bookingStats from '../assets/demos/booking-07-owner-stats.png';
 import chatReadback from '../assets/demos/chatbot-04-chat-correction-readback.png';
 import chatTransfer from '../assets/demos/chatbot-08-bank-transfer-mobile.png';
 import chatAdmin from '../assets/demos/chatbot-11-admin-orders-mobile.png';
+// Cropped on purpose: the laptop picture to the form, so its words stay readable; the app
+// pictures below the status bar, because the frame's round corner cut the clock.
+import nurseryForm from '../assets/demos/nursery-01-web-form.png';
+import nurseryDate from '../assets/demos/nursery-02-app-date.png';
+import nurserySent from '../assets/demos/nursery-03-app-sent.png';
 
 type L = { vi: string; en: string };
 
@@ -137,6 +143,45 @@ export const demos: Demo[] = [
         alt: {
           vi: 'Trang quản trị trên điện thoại: số đơn hôm nay và 7 ngày qua, nút tải file CSV, danh sách đơn có tên, số điện thoại, địa chỉ và trạng thái',
           en: 'Admin page on a phone: orders today and in the last 7 days, CSV download, and the order list with status',
+        },
+      },
+    ],
+  },
+  {
+    id: 'nursery-orders',
+    link: null,
+    title: { vi: 'Trang web và app đặt cây giống', en: 'Web page and app for ordering trees' },
+    line: {
+      vi: 'Trại mẫu Tám Lành. Trang web và app chung một thiết kế. Gửi không được thì chữ đã ghi vẫn còn, kèm nút gọi trại. Bản mẫu chỉ gửi đơn tới máy chủ thử.',
+      en: 'Sample nursery Tám Lành: one design for web and app. If sending fails, nothing typed is lost and a call button appears. Orders go to a test server.',
+    },
+    tags: { vi: ['Website', 'Android'], en: ['Web', 'Kotlin', 'Android'] },
+    screens: [
+      {
+        src: nurseryForm,
+        frame: 'browser',
+        caption: { vi: 'Số cây được đọc lại bằng chữ, gõ dư số 0 là thấy ngay', en: 'The number of trees is repeated in words, so a zero too many shows' },
+        alt: {
+          vi: 'Phần đặt cây trên trang web Tám Lành: ô sầu riêng ghi 200, bên dưới có chữ “hai trăm cây”; nhánh cây đã ghép bằng dây xanh, chỗ chưa điền số điện thoại còn hở trên thân cây',
+          en: 'Order form on the Tám Lành web page: 200 durian trees with “two hundred trees” in Vietnamese words below; answered questions are bound on the drawn tree, the missing phone number is an open cut',
+        },
+      },
+      {
+        src: nurseryDate,
+        frame: 'phone',
+        caption: { vi: 'Ngày dương có kèm ngày âm lịch', en: 'Lunar date beside the solar one' },
+        alt: {
+          vi: 'App đặt cây: giao về Xã Cái Bè, ngày 9 tháng 1, bên dưới ghi Thứ Bảy 9/1/2027 và âm lịch mùng 2 tháng Chạp, số điện thoại ví dụ, nút Gửi yêu cầu đặt cây',
+          en: 'Order app: delivery place, 9 January with the weekday and the lunar date below, a sample phone number and the send button',
+        },
+      },
+      {
+        src: nurserySent,
+        frame: 'phone',
+        caption: { vi: 'Gửi xong, đọc lại được đơn', en: 'After sending, the order again' },
+        alt: {
+          vi: 'App báo “Đã gửi, trại sẽ gọi lại”, bên dưới là đơn: 200 cây sầu riêng, 50 cây bưởi da xanh, giao về Xã Cái Bè',
+          en: 'App screen saying the order was sent and the nursery will call back, with the order below: 200 durian and 50 pomelo trees and the delivery place',
         },
       },
     ],
