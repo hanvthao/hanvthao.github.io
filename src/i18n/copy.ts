@@ -30,7 +30,7 @@ export const copy = {
       stamp: 'Làm ở công ty lớn',
     },
     services: {
-      h2: 'Bốn việc tôi nhận làm',
+      h2: 'Năm việc tôi nhận làm',
       lead: 'Việc nào cũng có giá khởi điểm rõ ràng ở bảng giá bên dưới.',
       items: [
         {
@@ -60,6 +60,12 @@ export const copy = {
           title: 'Tự động hoá công việc',
           line: 'Gom đơn, nhắc lịch hẹn, báo cáo cuối ngày. Bớt nhập tay.',
           tags: ['Google Sheets', 'Zalo', 'Email'],
+        },
+        {
+          id: 'web',
+          title: 'Trang web giới thiệu (landing page)',
+          line: 'Một trang giới thiệu cửa hàng, có nút gọi và nhắn Zalo.',
+          tags: ['Website'],
         },
       ],
     },
@@ -184,7 +190,7 @@ export const copy = {
       stamp: 'Built for big firms',
     },
     services: {
-      h2: 'Four kinds of work I take',
+      h2: 'Five kinds of work I take',
       lead: 'Each has a starting price, listed below.',
       items: [
         {
@@ -214,6 +220,12 @@ export const copy = {
           title: 'Workflow automation',
           line: 'Collect orders, remind bookings, send the daily report.',
           tags: ['n8n', 'Google Sheets'],
+        },
+        {
+          id: 'web',
+          title: 'Landing page websites',
+          line: 'One page that shows your shop, with call and chat buttons.',
+          tags: ['Web'],
         },
       ],
     },

@@ -5,7 +5,7 @@ import { copy, type Lang } from '../i18n/copy';
 import { contact, channels, ownerName, ownerPhoto } from '../config/contact';
 import { demos, nextUp, heroScreen } from '../data/demos';
 import { areas } from '../data/experience';
-import { packages, trieu, usd, range } from '../data/pricing';
+import { landing, packages, trieu, usd, range } from '../data/pricing';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -106,7 +106,7 @@ const [fix, ...otherServices] = c.services.items;
             {fix.tags.length > 0 && <ul class="tags" aria-label="Tech">{fix.tags.map((t) => <li>{t}</li>)}</ul>}
           </article>
           {otherServices.map((s, i) => (
-            <article class="cell plastic" style={`--t: var(${['--p-tue', '--p-fri', '--p-wed'][i]})`}>
+            <article class="cell plastic" style={`--t: var(${['--p-tue', '--p-fri', '--p-wed', '--p-sat'][i]})`}>
               <h3>{s.title}</h3>
               <p>{s.line}</p>
               <ul class="tags" aria-label={lang === 'vi' ? 'Chạy trên' : 'Tech'}>{s.tags.map((t) => <li>{t}</li>)}</ul>
@@ -225,6 +225,12 @@ const [fix, ...otherServices] = c.services.items;
             <tr><th scope="col">{c.prices.pkg}</th><th scope="col">{c.prices.from}</th><th scope="col">{c.prices.typical}</th><th scope="col">{c.prices.time}</th></tr>
           </thead>
           <tbody>
+            <tr class="price">
+              <th scope="row" class="price__what"><h3>{landing.name[lang]}</h3><p>{landing.scope[lang]}</p></th>
+              <td class="price__from" data-k={c.prices.from}><b>{trieu(landing.from, lang)}</b>{lang === 'en' && <span class="price__usd">≈ {usd(landing.from)}</span>}</td>
+              <td data-k={c.prices.typical}>{landing.typical[lang]}</td>
+              <td data-k={c.prices.time}>{landing.time[lang]}</td>
+            </tr>
             {packages.map((p) => (
               <tr class="price">
                 <th scope="row" class="price__what"><h3>{p.name[lang]}</h3><p>{p.scope[lang]}</p></th>

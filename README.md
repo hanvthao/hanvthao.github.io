@@ -4,17 +4,17 @@
 
 ## Đây là gì
 
-Trang web giới thiệu dịch vụ freelance: làm app Android/iPhone, chatbot bán hàng, tự động hoá công việc và sửa app hay văng, chạy chậm. Đây là đường link gửi cho khách trên Facebook, Freelancer.com và Upwork. Tiếng Việt là mặc định (`/`), tiếng Anh ở `/en/`.
+Trang web giới thiệu dịch vụ freelance: làm app Android/iPhone, landing page, chatbot bán hàng, tự động hoá công việc và sửa app hay văng, chạy chậm. Đây là đường link gửi cho khách trên Facebook, Freelancer.com và Upwork. Tiếng Việt là mặc định (`/`), tiếng Anh ở `/en/`.
 
 ## Khách hàng thấy gì
 
 1. Lời hứa chính và nút **Nhắn Zalo** / **Nhắn Messenger**, kèm hai nhãn: 8+ năm làm app (Android, Flutter, React Native) và giá chatbot từ 5 triệu. Trang tiếng Anh để email lên trước.
-2. Bốn dịch vụ. "Sửa app hay văng, chạy chậm" là ô lớn nhất, kể ngắn "bạn gửi gì, bạn nhận gì".
+2. Năm dịch vụ. "Sửa app hay văng, chạy chậm" là ô lớn nhất, kể ngắn "bạn gửi gì, bạn nhận gì".
 3. Vì sao chọn tôi: thẻ tên (không cần ảnh), từng làm cho công ty lớn, hiểu người bán hàng, làm cùng AI để bạn trả ít giờ công hơn.
 4. Ba sản phẩm mẫu chạy thật, có ảnh chụp màn hình thật: app đặt lịch cho tiệm Hiên Son (không trùng lịch, chủ tiệm gọi/Zalo và bấm "Khách đã đến", doanh thu theo dịch vụ và người làm), chatbot bán hàng cho shop Nhà Mây (đọc lại đơn và chỉ chốt khi khách xác nhận, sửa đơn bằng lời thường, thẻ chuyển khoản minh hoạ, báo chủ shop qua Telegram), trang web và app Android đặt cây cho trại cây giống Tám Lành (số cây đọc lại bằng chữ, ngày âm lịch, gửi lỗi không mất chữ; đơn chỉ gửi tới máy chủ thử). Một dòng chữ cho việc đang làm thêm. Ảnh trong khung điện thoại ở đầu trang cũng là app đặt lịch thật.
 5. Các loại app đã làm: giao hàng, thương mại điện tử, gọi video, game. Không ghi tên công ty.
 6. Bốn bước làm việc.
-7. Bảng giá khởi điểm (chủ trang đã duyệt ngày 17/12/2026).
+7. Bảng giá khởi điểm (chủ trang đã duyệt ngày 17/12/2026, giá landing page ngày 23/12/2026).
 8. Sáu câu hỏi thường gặp.
 9. Liên hệ: Zalo, Messenger, email, LinkedIn, GitHub.
 
@@ -76,17 +76,17 @@ Không dùng ảnh stock nào. Hình trên trang là ảnh chụp từ ba sản 
 
 ## What it is
 
-The site a client gets sent from Facebook, Freelancer.com or Upwork. It sells four kinds of work: Android and iOS apps, sales chatbots, workflow automation, and fixing crashing or slow apps. Vietnamese is the default (`/`); English is at `/en/`.
+The site a client gets sent from Facebook, Freelancer.com or Upwork. It sells five kinds of work: Android and iOS apps, landing pages, sales chatbots, workflow automation, and fixing crashing or slow apps. Vietnamese is the default (`/`); English is at `/en/`.
 
 ## What a client sees
 
 1. One promise with **Zalo** / **Messenger** buttons on the Vietnamese page (**Email** / **LinkedIn** on the English page), plus two labels: 8+ years building apps (Android, Flutter, React Native) and the sales chatbot starting price.
-2. Four services. Fixing apps is the largest tile, with a short "you send / you get" story.
+2. Five services. Fixing apps is the largest tile, with a short "you send / you get" story.
 3. Why me: a name card (no photo needed), work for large companies, retail experience, and working with AI so clients pay for fewer hours.
 4. Three working sample products with real screenshots: a booking app for the fictional salon Hiên Son, a sales chatbot for the fictional shop Nhà Mây, and a web page and Android app for ordering trees from the fictional nursery Tám Lành (its orders go to a test server only). One line says what is being built next. The hero phone also shows the real booking app.
 5. The kinds of apps built (delivery, e-commerce, video call, games), with no company names.
 6. Four steps of working together.
-7. Starting prices in VND, approved by the owner on 2026-12-17, with an approximate USD figure on the English page.
+7. Starting prices in VND, approved by the owner on 2026-12-17 (landing page 2026-12-23), with an approximate USD figure on the English page.
 8. Six FAQs.
 9. Contact: Zalo, Messenger, email, LinkedIn, GitHub.
 

@@ -1,5 +1,5 @@
 /**
- * Prices and terms, approved by the owner on 2026-12-17.
+ * Prices and terms, approved by the owner on 2026-12-17; the landing page price on 2026-12-23.
  * All prices are "starting from" in VND.
  * The USD figure on the English page is derived from `usdRate` below.
  */
@@ -17,6 +17,22 @@ export type Package = {
   scope: { vi: string; en: string };
   time: { vi: string; en: string };
   tint: 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+};
+
+/**
+ * Landing page: approved as a "from" price only, so the usual range and the time
+ * say in words that they depend on the job. Small web apps have no list price.
+ */
+export const landing = {
+  id: 'landing',
+  from: 2_000_000,
+  name: { vi: 'Landing page', en: 'Landing page' },
+  scope: {
+    vi: 'Một trang giới thiệu, xem tốt trên điện thoại.',
+    en: 'One page that works well on phones.',
+  },
+  typical: { vi: 'Tuỳ nội dung', en: 'Depends on content' },
+  time: { vi: 'Hẹn khi báo giá', en: 'Set in the quote' },
 };
 
 export const packages: Package[] = [

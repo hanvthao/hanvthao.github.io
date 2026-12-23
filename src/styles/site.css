@@ -142,11 +142,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .stamp { display: inline-block; white-space: nowrap; margin-top: var(--space-sm) !important; padding: var(--space-2xs) var(--space-sm); border: 2px solid var(--color-accent); outline: 1px solid var(--color-accent); outline-offset: 2px; border-radius: var(--space-xs); color: var(--color-accent-deep); font-size: var(--text-sm); font-weight: 500; transform: rotate(var(--tilt-stamp)); }
 
 /* ---------- services: the organiser ---------- */
-.organiser { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-rows: repeat(3, auto); gap: var(--space-md) var(--gap-columns); }
+.organiser { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-rows: repeat(4, auto); gap: var(--space-md) var(--gap-columns); }
 .cell { display: grid; gap: var(--space-sm); align-content: start; padding: var(--space-lg) var(--space-xl); }
 .cell p { color: var(--color-ink-2); max-width: 52ch; }
 .cell .tags { margin-top: var(--space-xs); }
-.cell--lead { grid-row: 1 / span 3; padding: var(--space-xl); gap: var(--space-md); align-content: space-between; }
+.cell--lead { grid-row: 1 / span 4; padding: var(--space-xl); gap: var(--space-md); align-content: space-between; }
 .cell--lead h3 { font-size: var(--text-2xl); max-width: 16ch; }
 .cell__story { display: grid; gap: 0; margin: var(--space-lg) 0 0; border-top: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent); }
 .cell__story > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-md); padding-block: var(--space-md); border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent); }
